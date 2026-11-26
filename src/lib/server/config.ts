@@ -1,7 +1,7 @@
 import "server-only"
 
 /** Text model used for lessons and follow-ups (any Vercel AI Gateway model id). */
-export const LESSON_MODEL = process.env.LESSON_MODEL || "openai/gpt-6-luna"
+export const LESSON_MODEL = process.env.LESSON_MODEL || "openai/gpt-6.1-terra"
 /**
  * Gateway provider to route the lesson model through (the gateway's "only" option). Defaults to
  * the model's own maker; set LESSON_PROVIDER to another gateway provider slug, or "any" for no pin.
@@ -14,7 +14,7 @@ export const LESSON_PROVIDERS: string[] | undefined = provider === "any" || !pro
  */
 const EFFORTS = ["none", "minimal", "low", "medium", "high"] as const
 const effort = process.env.LESSON_REASONING as (typeof EFFORTS)[number] | undefined
-export const LESSON_REASONING: (typeof EFFORTS)[number] = effort && EFFORTS.includes(effort) ? effort : "medium"
+export const LESSON_REASONING: (typeof EFFORTS)[number] = effort && EFFORTS.includes(effort) ? effort : "none"
 /**
  * Speech model used for narration (any Vercel AI Gateway speech model id).
  * Default: Gemini 3.8 Flash-Lite TTS, roughly 35% cheaper per lesson than
